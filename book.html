@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Secure a Table | Rhaine Bongcayo</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Noto+Serif+JP:wght@400;900&family=Outfit:wght@200;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    :root {
+      --accent: #e63946;
+      --gold: #d4af37;
+      --bg-dark: #050505;
+      --transition-main: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-dark);
+      color: #fff;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* --- LUXURY CURSOR --- */
+    #cursor { position: fixed; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; }
+    #cursor-follower { position: fixed; width: 45px; height: 45px; border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 50%; pointer-events: none; z-index: 9998; transition: transform 0.2s ease; }
+
+    /* --- VIDEO BACKGROUND --- */
+    .bg-video-wrap {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      opacity: 0.2;
+      filter: contrast(120%) grayscale(60%);
+    }
+
+    /* --- NAVIGATION --- */
+    .navbar { padding: 25px 0; transition: var(--transition-main); z-index: 1000; }
+    .navbar.scrolled { background: rgba(5, 5, 5, 0.95); backdrop-filter: blur(15px); padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .navbar-brand { font-family: 'Syncopate', sans-serif; letter-spacing: 6px; font-weight: 700; color: #fff !important; }
+
+    /* --- BUTTONS --- */
+    .btn-rhaine-modern {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 30px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff !important;
+      text-decoration: none;
+      transition: var(--transition-main);
+      overflow: hidden;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .btn-rhaine-modern .eng-text { font-family: 'Syncopate', sans-serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 3px; z-index: 2; transition: 0.5s; }
+    .btn-rhaine-modern .jp-text { font-family: 'Noto Serif JP', serif; font-size: 0.55rem; margin-top: 4px; opacity: 0.4; z-index: 2; transition: 0.5s; }
+
+    .btn-rhaine-modern::after {
+      content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 0;
+      background: #fff; transition: var(--transition-main); z-index: 0;
+    }
+
+    .btn-rhaine-modern:hover::after { height: 100%; }
+    .btn-rhaine-modern:hover .eng-text, .btn-rhaine-modern:hover .jp-text { color: #000; opacity: 1; }
+
+    /* Specific Gold Variant */
+    .btn-gold { border-color: var(--gold); }
+    .btn-gold::after { background: var(--gold); }
+
+    /* --- RESERVATION CARD --- */
+    .booking_section { padding: 160px 0; }
+    
+    .glass_card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      padding: 60px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    }
+
+    .glass_card::before {
+      content: '予約';
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      width: 60px;
+      height: 60px;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      font-family: 'Noto Serif JP';
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      opacity: 0.4;
+    }
+
+    .form-control, .form-select {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      border-radius: 0;
+      color: #fff !important;
+      padding: 15px 0;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      transition: var(--transition-main);
+    }
+
+    .form-control:focus, .form-select:focus {
+      background: transparent;
+      box-shadow: none;
+      border-bottom-color: var(--gold);
+    }
+
+    .form-select option { background: #111; color: #fff; }
+
+    ::placeholder { color: rgba(255,255,255,0.2) !important; text-transform: uppercase; font-size: 0.65rem; letter-spacing: 2px; }
+
+    .side_label {
+      position: absolute;
+      left: -90px;
+      top: 50%;
+      transform: rotate(-90deg);
+      font-family: 'Syncopate';
+      font-size: 0.55rem;
+      letter-spacing: 10px;
+      opacity: 0.2;
+    }
+
+    .map_box {
+      height: 100%;
+      min-height: 600px;
+      border: 1px solid rgba(255,255,255,0.05);
+      filter: grayscale(1) invert(0.9) contrast(120%);
+      transition: var(--transition-main);
+    }
+    .map_box:hover { filter: grayscale(0) invert(0) contrast(100%); }
+
+    footer { background: #000; padding: 60px 0; border-top: 1px solid rgba(255,255,255,0.05); }
+
+    @media (max-width: 991px) {
+      .booking_section { padding: 100px 0; }
+      .glass_card { padding: 40px 25px; margin-bottom: 30px; }
+      #cursor, #cursor-follower { display: none; }
+      body { cursor: auto; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+
+  <div class="bg-video-wrap">
+    <video src="https://assets.mixkit.co/videos/preview/mixkit-top-shot-of-sushi-rolls-on-a-table-23221-large.mp4" loop muted autoplay playsinline></video>
+  </div>
+
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">RHAINE BONGCAYO</a>
+      
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="text-white"><i class="fas fa-bars"></i></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <div class="navbar-nav ms-auto align-items-center gap-lg-4">
+          <a class="nav-link text-white" href="index.html" style="font-family: 'Syncopate'; font-size: 0.6rem; letter-spacing: 3px;">HOME</a>
+          <a class="nav-link text-white" href="menu.html" style="font-family: 'Syncopate'; font-size: 0.6rem; letter-spacing: 3px;">MENU</a>
+          <a class="nav-link text-white" href="about.html" style="font-family: 'Syncopate'; font-size: 0.6rem; letter-spacing: 3px;">HERITAGE</a>
+          
+          <a href="menu.html" class="btn-rhaine-modern btn-gold">
+            <span class="eng-text">ORDER ONLINE</span>
+            <span class="jp-text">今すぐ注文</span>
+          </a>
+
+          <a href="book.html" class="btn-rhaine-modern" style="border-color: var(--accent);">
+            <span class="eng-text">RESERVE</span>
+            <span class="jp-text">予約</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="booking_section">
+    <div class="container">
+      <div class="row g-0 align-items-stretch">
+        
+        <div class="col-lg-7" data-aos="fade-right">
+          <div class="glass_card h-100">
+            <div class="side_label">PRIVATE DINING</div>
+            
+            <div class="mb-5">
+              <span class="text-uppercase" style="color: var(--gold); letter-spacing: 8px; font-size: 0.65rem;">Invitation</span>
+              <h2 style="font-family: 'Syncopate'; font-weight: 700; letter-spacing: -2px; font-size: 2.8rem; line-height: 1;">RESERVE<br><span style="color: transparent; -webkit-text-stroke: 1px #fff; opacity: 0.5;">YOUR EXPERIENCE</span></h2>
+            </div>
+
+            <form id="bookingForm">
+              <div class="row">
+                <div class="col-md-12">
+                  <input type="text" class="form-control" placeholder="Full Name / 氏名" required>
+                </div>
+                <div class="col-md-6">
+                  <input type="tel" class="form-control" placeholder="Phone / 電話番号" required>
+                </div>
+                <div class="col-md-6">
+                  <input type="email" class="form-control" placeholder="Email / メール" required>
+                </div>
+                <div class="col-md-6">
+                  <select class="form-select form-control" required>
+                    <option selected disabled value="">Party Size / 人数</option>
+                    <option>2 People</option>
+                    <option>4 People</option>
+                    <option>Chef's Counter (Solo)</option>
+                    <option>Private Room (8+)</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <input type="date" class="form-control" required>
+                </div>
+                <div class="col-md-12 mt-4">
+                  <button type="submit" class="btn-rhaine-modern w-100 btn-gold">
+                    <span class="eng-text">CONFIRM REQUEST</span>
+                    <span class="jp-text">予約を確定する</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-5 d-none d-lg-block" data-aos="fade-left" data-aos-delay="200">
+          <div class="map_box">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3861.328325605809!2d121.031542!3d14.551731!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTTCsDMzJzA2LjIiTiAxMjHCsDAxJzUzLjYiRQ!5e0!3m2!1sen!2sph!4v1625000000000!5m2!1sen!2sph" 
+              width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center">
+    <div class="container">
+      <h2 style="font-family: 'Syncopate'; letter-spacing: 10px; font-size: 0.9rem; margin-bottom: 20px;">RHAINE BONGCAYO</h2>
+      <p class="opacity-25 small text-uppercase" style="letter-spacing: 5px; font-size: 0.6rem;">Ginza — Makati — Beverly Hills</p>
+      <div class="d-flex justify-content-center gap-4 mt-4 mb-4">
+        <a href="#" class="text-white opacity-50"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="text-white opacity-50"><i class="fab fa-twitter"></i></a>
+      </div>
+      <p class="small opacity-20 mt-4" style="font-size: 0.5rem; letter-spacing: 2px;">© 2026 ART OF JAPANESE GASTRONOMY.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  
+  <script>
+    AOS.init({ duration: 1200, once: true });
+
+    // Custom Cursor Movement
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('cursor-follower');
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      setTimeout(() => {
+        follower.style.left = (e.clientX - 22) + 'px';
+        follower.style.top = (e.clientY - 22) + 'px';
+      }, 50);
+    });
+
+    // Interaction Effects
+    document.querySelectorAll('.btn-rhaine-modern, .form-control, .nav-link').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        follower.style.transform = 'scale(1.8)';
+        follower.style.borderColor = 'rgba(212, 175, 55, 1)';
+      });
+      el.addEventListener('mouseleave', () => {
+        follower.style.transform = 'scale(1)';
+        follower.style.borderColor = 'rgba(212, 175, 55, 0.4)';
+      });
+    });
+
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Form Submission Alert
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Arigato! Your reservation request has been sent. We will contact you shortly.');
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>The Menu | Rhaine Bongcayo</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Shippori+Mincho:wght@400;700;800&family=Outfit:wght@200;300;400&family=Noto+Serif+JP:wght@400;900&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    :root {
+      --accent: #bc002d;
+      --gold: #c5a059;
+      --bg-dark: #0a0a0a;
+      --transition-main: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-dark);
+      color: #fff;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* --- CUSTOM CURSOR --- */
+    #cursor { position: fixed; width: 8px; height: 8px; background: #fff; border-radius: 50%; pointer-events: none; z-index: 10000; mix-blend-mode: difference; top:0; left:0; }
+    #cursor-follower { position: fixed; width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 50%; pointer-events: none; z-index: 9999; transition: transform 0.2s ease; top:0; left:0; }
+
+    /* --- NAVIGATION --- */
+    .navbar { padding: 35px 0; transition: var(--transition-main); z-index: 1000; }
+    .navbar.scrolled { padding: 15px 0; background: rgba(10, 10, 10, 0.98); border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .navbar-brand { font-family: 'Syncopate'; letter-spacing: 6px; font-weight: 700; font-size: 1rem; color: #fff !important; }
+    .nav-link { font-family: 'Syncopate'; font-size: 0.7rem; letter-spacing: 3px; color: #fff !important; margin: 0 15px; opacity: 0.6; transition: 0.4s; }
+    .nav-link:hover { opacity: 1; color: var(--gold) !important; }
+
+    /* --- THE RED RESERVE BUTTON --- */
+    .btn-reserve {
+      border: 1px solid var(--accent);
+      padding: 10px 35px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      transition: var(--transition-main);
+      background: transparent;
+      min-width: 160px;
+    }
+    .btn-reserve .text-en { color: #fff; font-family: 'Syncopate'; font-weight: 700; font-size: 0.85rem; letter-spacing: 4px; line-height: 1; }
+    .btn-reserve .text-jp { color: rgba(255,255,255,0.4); font-family: 'Noto Serif JP'; font-size: 0.65rem; margin-top: 4px; }
+    
+    .btn-reserve:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+    .btn-reserve:hover .text-jp { color: #fff; opacity: 1; }
+
+    /* --- HERO --- */
+    .hero { height: 80vh; position: relative; display: flex; align-items: center; overflow: hidden; }
+    .hero-video-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35; filter: grayscale(30%); }
+    .hero-title { font-family: 'Shippori Mincho'; font-size: clamp(3rem, 10vw, 8rem); font-weight: 800; line-height: 1; }
+
+    /* --- MENU SECTION --- */
+    .section-title { font-family: 'Shippori Mincho'; font-size: 3.5rem; font-weight: 800; }
+    .section-label { font-family: 'Syncopate'; font-size: 0.7rem; color: var(--accent); letter-spacing: 10px; display: block; margin-bottom: 15px; }
+
+    .dish-card { position: relative; margin-bottom: 80px; display: block; text-decoration: none; color: inherit; }
+    .dish-img-box { overflow: hidden; position: relative; background: #111; }
+    .dish-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 1.8s var(--transition-main); filter: brightness(0.85); }
+    .dish-card:hover img { transform: scale(1.1) rotate(1deg); filter: brightness(1); }
+    
+    .dish-info { margin-top: 25px; }
+    .dish-info h3 { font-family: 'Shippori Mincho'; font-size: 1.8rem; margin-bottom: 10px; transition: 0.3s; }
+    .dish-card:hover h3 { color: var(--gold); transform: translateX(10px); }
+    .dish-info p { font-weight: 300; opacity: 0.6; font-size: 0.95rem; max-width: 400px; }
+    .dish-price { font-family: 'Syncopate'; font-size: 0.7rem; letter-spacing: 2px; color: var(--gold); }
+
+    .img-tall { height: 650px; }
+    .img-square { height: 450px; }
+
+    footer { padding: 80px 0; background: #050505; border-top: 1px solid #111; }
+
+    @media (max-width: 991px) {
+      #cursor, #cursor-follower { display: none; }
+      body { cursor: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">RHAINE BONGCAYO</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="text-white"><i class="fas fa-bars"></i></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html" style="color: var(--gold) !important; opacity: 1;">MENU</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">HERITAGE</a></li>
+          <li class="nav-item ms-lg-4">
+            <a href="book.html" class="btn-reserve">
+              <span class="text-en">RESERVE</span>
+              <span class="text-jp">予約</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <video autoplay muted loop playsinline class="hero-video-bg">
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-hand-cutting-pieces-of-fresh-fish-for-sushi-23212-large.mp4" type="video/mp4">
+    </video>
+    <div class="container" style="position: relative; z-index: 2;">
+      <span class="section-label" data-aos="fade-right">THE ART OF UMAMI</span>
+      <h1 class="hero-title" data-aos="fade-up" data-aos-delay="200">
+        SEASONAL <br> <span style="color: transparent; -webkit-text-stroke: 1px #fff;">TREASURES.</span>
+      </h1>
+    </div>
+  </section>
+
+  <section id="menu-scroll" class="py-5">
+    <div class="container py-5">
+      <div class="row g-5">
+        
+        <div class="col-lg-7" data-aos="fade-up">
+          <div class="dish-card">
+            <div class="dish-img-box img-tall">
+              <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=1200" alt="Sashimi">
+            </div>
+            <div class="dish-info">
+              <span class="dish-price">¥12,000</span>
+              <h3>Bluefin O-Toro</h3>
+              <p>The crown jewel of the ocean. Fat-marbled belly tuna served with freshly grated Hon-Wasabi from Shizuoka.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5" data-aos="fade-up" data-aos-delay="200">
+          <div class="dish-card">
+            <div class="dish-img-box img-square">
+              <img src="UNI-GUNKAN.jpeg" alt="Uni">
+            </div>
+            <div class="dish-info">
+              <span class="dish-price">¥8,500</span>
+              <h3>Hokkaido Uni Gunkan</h3>
+              <p>Creamy Grade-A Sea Urchin wrapped in crisp Ariake Nori. A burst of cold Pacific brine.</p>
+            </div>
+          </div>
+          
+          <div class="mt-5 pt-5">
+            <div class="dish-card">
+              <div class="dish-img-box img-square">
+                <img src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?q=80&w=800" alt="Sake">
+              </div>
+              <div class="dish-info">
+                <span class="dish-price">¥4,000</span>
+                <h3>Vintage Junmai Daiginjo</h3>
+                <p>A curated selection of the finest sakes, served in hand-blown Edo-Kiriko crystal.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-12 mt-5" data-aos="fade-up">
+          <div class="row align-items-center bg-black py-5 px-3">
+             <div class="col-lg-8">
+                <div class="dish-img-box" style="height: 500px;">
+                  <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200" alt="Wagyu">
+                </div>
+             </div>
+             <div class="col-lg-4 ps-lg-5">
+                <div class="dish-info">
+                    <span class="section-label" style="letter-spacing: 5px;">SIGNATURE</span>
+                    <span class="dish-price">¥18,000</span>
+                    <h3 style="font-size: 2.5rem;">A5 Miyazaki Ribeye</h3>
+                    <p>The highest grade of beef in existence. Seared over Binchotan charcoal for a buttery finish.</p>
+                    <a href="book.html" class="btn-reserve mt-4">
+                        <span class="text-en">RESERVE SEAT</span>
+                        <span class="text-jp">席を予約する</span>
+                    </a>
+                </div>
+             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" style="background: #0d0d0d;">
+    <div class="container py-5 text-center">
+        <h2 style="font-family: 'Shippori Mincho'; font-size: 2.5rem;" data-aos="zoom-in">Experience the Counter.</h2>
+        <p class="opacity-50 mt-3" data-aos="fade-up">Limited to 8 guests per evening.</p>
+        <div class="d-flex justify-content-center mt-5" data-aos="fade-up">
+            <a href="book.html" class="btn-reserve" style="padding: 20px 60px;">
+                <span class="text-en" style="font-size: 1.2rem;">BOOK NOW</span>
+                <span class="text-jp">オンライン予約</span>
+            </a>
+        </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container text-center">
+      <div class="navbar-brand mb-4" style="font-size: 1.5rem;">RHAINE BONGCAYO</div>
+      <p class="small opacity-25" style="letter-spacing: 8px;">TOKYO / MANILA / NYC</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    AOS.init({ duration: 1200, once: true });
+
+    // Cursor Movement
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('cursor-follower');
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      setTimeout(() => {
+        follower.style.transform = `translate3d(${e.clientX - 16}px, ${e.clientY - 16}px, 0)`;
+      }, 50);
+    });
+
+    // Hover effect for cursor
+    document.querySelectorAll('a').forEach(link => {
+        link.addEventListener('mouseenter', () => follower.style.transform += ' scale(2)');
+        link.addEventListener('mouseleave', () => follower.style.transform = follower.style.transform.replace(' scale(2)', ''));
+    });
+
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>
